@@ -1,0 +1,6 @@
+{
+  "name": "Clara Viana - Nutricionista",
+  "description": "Acompanhamento nutricional em Recife com foco em envelhecimento saudável, sarcopenia, doenças neurodegenerativas e longevidade. Clara Viana, CRN-6 30785.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

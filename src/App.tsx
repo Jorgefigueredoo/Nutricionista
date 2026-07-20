@@ -1,4 +1,4 @@
-import { useState, useEffect, FormEvent } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import {
   Phone,
@@ -23,50 +23,20 @@ import {
   ExternalLink
 } from "lucide-react";
 
-// Use direct string paths for Vite public/src assets to avoid TS import module errors
-const blazerImg = "/src/assets/images/clara_viana_blazer_branco_1784562135367.jpg";
-const tabletImg = "/src/assets/images/clara_viana_tablet_1784562159622.jpg";
-const receptionImg = "/src/assets/images/imedi_recepcao_1784562175015.jpg";
-const brandImg = "/src/assets/images/clara_viana_marca_1784562189227.jpg";
+// Import generated asset images with proper ESM imports for Vite / Vercel compatibility
+import blazerImg from "./assets/images/clara_viana_blazer_branco_1784562135367.jpg";
+import tabletImg from "./assets/images/clara_viana_tablet_1784562159622.jpg";
+import receptionImg from "./assets/images/imedi_recepcao_1784562175015.jpg";
+import brandImg from "./assets/images/clara_viana_marca_1784562189227.jpg";
 
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
-  
-  // Form States
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [message, setMessage] = useState("");
-  const [privacyAccepted, setPrivacyAccepted] = useState(false);
-  const [formSubmitted, setFormSubmitted] = useState(false);
-  const [formError, setFormError] = useState("");
 
   const whatsappNumber = "5581998740456";
   const defaultMessage = "Olá, Dra. Clara. Encontrei seu contato pelo site e gostaria de receber informações sobre o acompanhamento nutricional.";
   const encodedDefaultMessage = encodeURIComponent(defaultMessage);
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedDefaultMessage}`;
-
-  const handleFormSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    if (!name || !phone) {
-      setFormError("Por favor, preencha os campos obrigatórios (Nome e Telefone/WhatsApp).");
-      return;
-    }
-    if (!privacyAccepted) {
-      setFormError("Você precisa aceitar a Política de Privacidade.");
-      return;
-    }
-
-    setFormError("");
-    setFormSubmitted(true);
-
-    // Form submission succeeds, we can offer direct WhatsApp redirect
-    const userMsg = `Olá, Dra. Clara! Meu nome é ${name}. Encontrei seu contato pelo site. Telefone: ${phone}. ${message ? `Mensagem: ${message}` : "Gostaria de saber mais sobre o acompanhamento nutricional."}`;
-    const encodedUserMsg = encodeURIComponent(userMsg);
-    setTimeout(() => {
-      window.open(`https://wa.me/${whatsappNumber}?text=${encodedUserMsg}`, "_blank");
-    }, 1500);
-  };
 
   const toggleFaq = (index: number) => {
     setActiveFaq(activeFaq === index ? null : index);
@@ -80,7 +50,6 @@ export default function App() {
     { label: "Acompanhamento", href: "#acompanhamento" },
     { label: "Avaliações", href: "#avaliacoes" },
     { label: "Localização", href: "#localizacao" },
-    { label: "Contato", href: "#contato" },
   ];
 
   return (
@@ -894,133 +863,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* 10. Formulário de Pré-Agendamento / Contato */}
-      <section id="contato" className="py-16 md:py-24 bg-white">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto space-y-2 mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-sage-600">Envie uma mensagem</span>
-            <h2 className="text-3xl font-display font-bold text-sage-950">Solicitar informações de agendamento</h2>
-            <p className="text-sm text-sage-700">
-              Preencha o formulário abaixo. Dra. Clara ou sua equipe entrará em contato em breve via WhatsApp.
-            </p>
-          </div>
-
-          <div className="bg-sand-50 p-6 sm:p-10 rounded-3xl border border-sage-100 shadow-sm">
-            {formSubmitted ? (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="text-center space-y-4 py-8"
-              >
-                <div className="w-16 h-16 bg-sage-100 text-sage-600 rounded-full flex items-center justify-center mx-auto shadow-sm">
-                  <Check className="w-8 h-8" />
-                </div>
-                <h3 className="text-xl font-bold text-sage-950">Mensagem Enviada!</h3>
-                <p className="text-sm text-earth-800 max-w-md mx-auto leading-relaxed">
-                  Agradecemos o contato, <strong>{name}</strong>. Você está sendo redirecionado para o WhatsApp da Dra. Clara para agilizar o atendimento. Caso não abra automaticamente, clique no botão abaixo.
-                </p>
-                <div className="pt-4">
-                  <a
-                    href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Olá, Dra. Clara. Meu nome é ${name}. Encontrei seu contato no site e gostaria de agendar uma consulta.`)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-sage-600 hover:bg-sage-700 text-white font-bold py-3 px-6 rounded-full text-sm"
-                  >
-                    Ir para o WhatsApp agora
-                  </a>
-                </div>
-              </motion.div>
-            ) : (
-              <form onSubmit={handleFormSubmit} className="space-y-6">
-                
-                {formError && (
-                  <div className="p-4 bg-red-50 text-red-700 text-xs sm:text-sm rounded-xl border border-red-100 font-medium">
-                    {formError}
-                  </div>
-                )}
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  {/* Nome */}
-                  <div className="space-y-2">
-                    <label htmlFor="name" className="block text-xs sm:text-sm font-semibold text-sage-950">
-                      Seu Nome Completo <span className="text-red-500">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      id="name"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder="Ex: Maria das Graças"
-                      className="w-full bg-white border border-sage-200 focus:border-sage-500 focus:ring-1 focus:ring-sage-500 rounded-xl px-4 py-3 text-sm focus:outline-none transition-all duration-150"
-                      required
-                    />
-                  </div>
-
-                  {/* Telefone/WhatsApp */}
-                  <div className="space-y-2">
-                    <label htmlFor="phone" className="block text-xs sm:text-sm font-semibold text-sage-950">
-                      WhatsApp ou Celular <span className="text-red-500">*</span>
-                    </label>
-                    <input
-                      type="tel"
-                      id="phone"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      placeholder="Ex: (81) 99874-0456"
-                      className="w-full bg-white border border-sage-200 focus:border-sage-500 focus:ring-1 focus:ring-sage-500 rounded-xl px-4 py-3 text-sm focus:outline-none transition-all duration-150"
-                      required
-                    />
-                  </div>
-                </div>
-
-                {/* Mensagem / Dúvida */}
-                <div className="space-y-2">
-                  <label htmlFor="message" className="block text-xs sm:text-sm font-semibold text-sage-950">
-                    Mensagem ou Dúvida (Opcional)
-                  </label>
-                  <textarea
-                    id="message"
-                    rows={4}
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Escreva sua mensagem ou conte resumidamente sua necessidade..."
-                    className="w-full bg-white border border-sage-200 focus:border-sage-500 focus:ring-1 focus:ring-sage-500 rounded-xl px-4 py-3 text-sm focus:outline-none transition-all duration-150"
-                  />
-                </div>
-
-                {/* Consentimento de Privacidade */}
-                <div className="flex items-start gap-3 bg-white p-4 rounded-xl border border-sage-100">
-                  <input
-                    type="checkbox"
-                    id="privacy"
-                    checked={privacyAccepted}
-                    onChange={(e) => setPrivacyAccepted(e.target.checked)}
-                    className="w-4 h-4 text-sage-600 focus:ring-sage-500 border-sage-300 rounded mt-0.5"
-                    required
-                  />
-                  <label htmlFor="privacy" className="text-xs text-earth-800 leading-normal">
-                    Aceito que os dados fornecidos sejam utilizados de forma segura para que a equipe da Dra. Clara Viana retorne o contato com informações de agendamento de consultas, conforme diretrizes da LGPD.
-                  </label>
-                </div>
-
-                {/* Submit button */}
-                <div className="pt-2">
-                  <button
-                    type="submit"
-                    className="w-full inline-flex items-center justify-center gap-2 bg-sage-600 hover:bg-sage-700 text-white font-bold py-4 px-6 rounded-full shadow-md hover:shadow-lg transition-all duration-150 text-base cursor-pointer"
-                    id="btn-enviar-formulario"
-                  >
-                    <Send className="w-4 h-4" />
-                    Enviar e Falar no WhatsApp
-                  </button>
-                </div>
-
-              </form>
-            )}
-          </div>
-        </div>
-      </section>
-
       {/* 11. Perguntas Frequentes (FAQs) */}
       <section className="py-16 md:py-24 bg-sand-50 border-y border-sage-100">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1036,7 +878,7 @@ export default function App() {
             {[
               {
                 q: "Como posso agendar uma consulta?",
-                a: "O agendamento pode ser solicitado diretamente pelo botão de WhatsApp disponível no site ou através do formulário de contato acima. Nossa equipe responderá informando as datas e horários disponíveis."
+                a: "O agendamento pode ser solicitado diretamente pelo botão de WhatsApp disponível no site ou por ligação telefônica. Nossa equipe responderá informando as datas e horários disponíveis."
               },
               {
                 q: "O atendimento é apenas para pessoas idosas?",
@@ -1295,11 +1137,11 @@ export default function App() {
             </div>
 
             <div className="flex gap-4 shrink-0">
-              <a href="#contato" className="hover:text-white transition-colors">
+              <a href="#inicio" className="hover:text-white transition-colors">
                 Política de Privacidade
               </a>
               <span className="text-sage-800">|</span>
-              <a href="#contato" className="hover:text-white transition-colors">
+              <a href="#inicio" className="hover:text-white transition-colors">
                 Termos de Uso
               </a>
             </div>
